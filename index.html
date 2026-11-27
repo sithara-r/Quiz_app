@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0284c7">
+  <title>Quiz Time - Kids Quiz App</title>
+
+  <!-- Google Fonts for Kids App Aesthetic -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+/* ==========================================================================
+   Quiz Time - Exact UI matching the User Reference Image
+   ========================================================================== */
+
+:root {
+  --font-main: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Fredoka', 'Nunito', cursive, sans-serif;
+
+  /* Color Palette matching the exact screenshot */
+  --blue-header: #0284c7;
+  --blue-dark: #0369a1;
+  --blue-title: #0284c7;
+  --orange-title: #f59e0b;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
+  --green-btn: #10b981;
+  --green-btn-hover: #059669;
+
+  /* Option Colors matching exact design */
+  --opt-a-circle: #2563eb;
+  --opt-a-bg: #eff6ff;
+  --opt-a-border: #bfdbfe;
+
+  --opt-b-circle: #ef4444;
+  --opt-b-bg: #fff1f2;
+  --opt-b-border: #fecdd3;
+
+  --opt-c-circle: #f59e0b;
+  --opt-c-bg: #fefce8;
+  --opt-c-border: #fef08a;
+
+  --opt-d-circle: #8b5cf6;
+  --opt-d-bg: #f5f3ff;
+  --opt-d-border: #ddd6fe;
+
+  --card-radius: 24px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-main);
+  background: #f1f5f9;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  color: var(--text-dark);
+}
+
+/* Outer Mobile App Container (Clean mobile card aspect) */
+.app-container {
+  position: relative;
+  width: 100%;
+  max-width: 375px;
+  height: 640px;
+  background: #ffffff;
+  border-radius: var(--card-radius);
+  border: 4px solid var(--blue-header);
+  box-shadow: 0 20px 40px -10px rgba(2, 132, 199, 0.25), 0 10px 20px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Screen Transitions */
+.screen {
+  display: none;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  flex-direction: column;
+}
+
+.screen.active {
+  display: flex;
+  animation: fadeIn 0.25s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================================================================
+   1. HOME PAGE
+   ========================================================================== */
+.home-screen {
+  background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 60%, #fff 100%);
+  justify-content: space-between;
+  align-items: center;
+  text-align: center;
+}
+
+.home-content {
+  padding: 45px 24px 0 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  z-index: 2;
+}
+
+/* Bubbly Logo Area */
+.logo-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  line-height: 1;
+}
+
+.word-quiz {
+  font-family: var(--font-display);
+  font-size: 3.6rem;
+  font-weight: 700;
+  color: #0284c7;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 0 #bae6fd;
+}
+
+.bulb-icon {
+  width: 52px;
+  height: 52px;
+  margin-left: 2px;
+  animation: bulbBounce 2.5s ease-in-out infinite;
+}
+
+@keyframes bulbBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4px) rotate(4deg); }
+}
+
+.svg-bulb {
+  width: 100%;
+  height: 100%;
+}
+
+.word-time {
+  font-family: var(--font-display);
+  font-size: 3.4rem;
+  font-weight: 700;
+  color: #f59e0b;
+  margin-top: -12px;
+  letter-spacing: -0.5px;
+  text-shadow: 0 4px 0 #fde68a;
+}
+
+.home-subtitle {
+  font-family: var(--font-main);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0369a1;
+  margin-top: 14px;
+}
+
+.home-info {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bullet {
+  color: #0284c7;
+}
+
+/* Green Start Quiz Button */
+.btn-start {
+  margin-top: 28px;
+  background: var(--green-btn);
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 13px 34px;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.4);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-start:hover {
+  background: var(--green-btn-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(16, 185, 129, 0.5);
+}
+
+.btn-start:active {
+  transform: translateY(1px);
+}
+
+/* Home Bottom Illustration Bar (Books & Pencil Cup) */
+.home-illustration-bar {
+  width: 100%;
+  height: 140px;
+  background: #fde68a;
+  border-top: 4px solid #fef08a;
+  border-radius: 40% 40% 0 0 / 20px 20px 0 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 16px 6px 16px;
+  z-index: 1;
+}
+
+.illustration-books {
+  width: 120px;
+  height: 90px;
+  position: relative;
+}
+
+.svg-books {
+  width: 100%;
+  height: 100%;
+}
+
+.illustration-cup {
+  width: 90px;
+  height: 95px;
+  position: relative;
+}
+
+.svg-cup {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   2. QUESTION SCREENS
+   ========================================================================== */
+.quiz-screen {
+  background: #ffffff;
+  justify-content: space-between;
+}
+
+/* Top Blue Header Bar */
+.quiz-header {
+  background: var(--blue-header);
+  padding: 16px 20px 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #ffffff;
+}
+
+.question-count-text {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.header-right-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* IoT Hardware Light Indicator Badge */
+.iot-badge {
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.25s ease;
+  user-select: none;
+}
+
+.iot-badge .iot-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #bae6fd;
+  display: inline-block;
+  box-shadow: 0 0 5px #bae6fd;
+  transition: all 0.25s ease;
+}
+
+.iot-badge.green {
+  background: #16a34a !important;
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
+}
+.iot-badge.green .iot-dot {
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.iot-badge.red {
+  background: #dc2626 !important;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+}
+.iot-badge.red .iot-dot {
+  background: #ffffff;
+  box-shadow: 0 0 8px #ffffff;
+}
+
+.progress-bar-wrap {
+  width: 90px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 20%;
+  height: 100%;
+  background: #34d399;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* Main Question Body */
+.quiz-body {
+  padding: 24px 20px 12px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+.question-title {
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.45;
+  color: #0f172a;
+  margin-bottom: 22px;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 4 Options Container */
+.options-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.option-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  border: 1.5px solid transparent;
+  background: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  text-align: left;
+}
+
+.option-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.option-card:active {
+  transform: translateY(0);
+}
+
+/* Distinct pastel colors matching screenshot */
+.option-card.type-a {
+  background: var(--opt-a-bg);
+  border-color: var(--opt-a-border);
+}
+.option-card.type-b {
+  background: var(--opt-b-bg);
+  border-color: var(--opt-b-border);
+}
+.option-card.type-c {
+  background: var(--opt-c-bg);
+  border-color: var(--opt-c-border);
+}
+.option-card.type-d {
+  background: var(--opt-d-bg);
+  border-color: var(--opt-d-border);
+}
+
+/* Option Letter Circle */
+.option-circle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.type-a .option-circle { background: var(--opt-a-circle); }
+.type-b .option-circle { background: var(--opt-b-circle); }
+.type-c .option-circle { background: var(--opt-c-circle); }
+.type-d .option-circle { background: var(--opt-d-circle); }
+
+.option-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  flex: 1;
+}
+
+/* Selected State */
+.option-card.selected {
+  outline: 2.5px solid #0284c7;
+  box-shadow: 0 0 12px rgba(2, 132, 199, 0.35);
+  transform: scale(1.02);
+}
+
+/* Correct Answer (Green Column) */
+.option-card.correct {
+  background: #dcfce7 !important;
+  border-color: #22c55e !important;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.4) !important;
+  animation: popCorrect 0.35s ease-out;
+}
+
+.option-card.correct .option-circle {
+  background: #16a34a !important;
+  color: #ffffff !important;
+}
+
+.option-card.correct .option-label {
+  color: #14532d !important;
+}
+
+/* Wrong Answer (Red Column) */
+.option-card.wrong {
+  background: #fee2e2 !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 16px rgba(239, 68, 68, 0.35) !important;
+  animation: shakeWrong 0.4s ease-in-out;
+}
+
+.option-card.wrong .option-circle {
+  background: #dc2626 !important;
+  color: #ffffff !important;
+}
+
+.option-card.wrong .option-label {
+  color: #7f1d1d !important;
+}
+
+/* Status Icon (Checkmark / Cross) */
+.option-status-icon {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-left: auto;
+  display: none;
+}
+
+.option-card.correct .option-status-icon {
+  display: inline-block;
+  color: #16a34a;
+}
+
+.option-card.wrong .option-status-icon {
+  display: inline-block;
+  color: #dc2626;
+}
+
+/* Card Disabled after answering */
+.option-card.disabled {
+  cursor: default;
+  pointer-events: none;
+}
+
+@keyframes popCorrect {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeWrong {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Next Button in Footer */
+.quiz-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 18px;
+}
+
+.btn-next {
+  background: var(--blue-header);
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 0.98rem;
+  font-weight: 800;
+  padding: 10px 22px;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.35);
+  transition: all 0.2s ease;
+}
+
+.btn-next:hover:not(:disabled) {
+  background: var(--blue-dark);
+  transform: translateY(-1px);
+}
+
+.btn-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Bottom Soft Wave */
+.bottom-wave {
+  width: 100%;
+  height: 32px;
+  position: relative;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 1;
+}
+
+.bottom-wave svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* ==========================================================================
+   3. RESULT / SCORE PAGE
+   ========================================================================== */
+.result-screen {
+  background: #ffffff;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  padding-top: 30px;
+  overflow: hidden;
+}
+
+.result-confetti {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.trophy-wrapper {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto;
+  animation: trophyPop 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes trophyPop {
+  0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+  70% { transform: scale(1.15) rotate(4deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.svg-trophy {
+  width: 100%;
+  height: 100%;
+}
+
+.result-title {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #0369a1;
+  margin-top: 10px;
+}
+
+/* Score Card (Soft Mint/Cyan Box) */
+.score-card {
+  width: 78%;
+  background: #ecfeff;
+  border-radius: 18px;
+  padding: 16px 20px;
+  margin-top: 16px;
+  border: 1px solid #cffafe;
+  box-shadow: 0 4px 12px rgba(8, 145, 178, 0.08);
+}
+
+.score-label {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #0891b2;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.score-number {
+  font-family: var(--font-display);
+  font-size: 2.9rem;
+  font-weight: 700;
+  color: #0e7490;
+  line-height: 1.1;
+  margin-top: 4px;
+}
+
+.feedback-text-box {
+  margin-top: 16px;
+}
+
+.feedback-headline {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f43f5e;
+}
+
+.feedback-subtext {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+/* Back to Home Button */
+.btn-home {
+  margin-top: 18px;
+  margin-bottom: 20px;
+  background: var(--green-btn);
+  color: #ffffff;
+  font-family: var(--font-main);
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 9999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 14px rgba(16, 185, 129, 0.4);
+  transition: all 0.2s ease;
+  z-index: 5;
+}
+
+.btn-home:hover {
+  background: var(--green-btn-hover);
+  transform: translateY(-2px);
+}
+
+.result-bottom-wave {
+  width: 100%;
+  height: 48px;
+  position: relative;
+  line-height: 0;
+}
+
+.result-bottom-wave svg {
+  width: 100%;
+  height: 100%;
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- Main Mobile App Shell -->
+  <main class="app-container" id="appContainer">
+
+    <!-- ==========================================
+         SCREEN 1: HOME PAGE
+         ========================================== -->
+    <section id="homeScreen" class="screen home-screen active">
+      <div class="home-content">
+
+        <!-- Logo Area with Lightbulb -->
+        <div class="logo-wrapper">
+          <div class="title-row">
+            <span class="word-quiz">Quiz</span>
+            <div class="bulb-icon">
+              <svg viewBox="0 0 64 64" class="svg-bulb" aria-hidden="true">
+                <!-- Rays -->
+                <line x1="32" y1="4" x2="32" y2="10" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="12" y1="12" x2="16" y2="16" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="52" y1="12" x2="48" y2="16" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="4" y1="28" x2="10" y2="28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="60" y1="28" x2="54" y2="28" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" />
+                <!-- Bulb Body -->
+                <path d="M22 28 C22 17 42 17 42 28 C42 35 37 38 37 44 L27 44 C27 38 22 35 22 28 Z" fill="#fbbf24"
+                  stroke="#f59e0b" stroke-width="2.5" />
+                <!-- Base -->
+                <rect x="27" y="44" width="10" height="4" rx="1.5" fill="#94a3b8" />
+                <rect x="28" y="49" width="8" height="3" rx="1" fill="#64748b" />
+              </svg>
+            </div>
+          </div>
+          <div class="word-time">Time</div>
+        </div>
+
+        <h1 class="home-subtitle">Test Your Knowledge!</h1>
+        <p class="home-info">5 Questions <span class="bullet">•</span> 5 Points Each</p>
+
+        <!-- Start Quiz Button -->
+        <button id="btnStartQuiz" class="btn-start" type="button">
+          <span>Start Quiz</span>
+          <svg class="arrow-icon" viewBox="0 0 24 24" width="22" height="22">
+            <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </button>
+
+      </div>
+
+      <!-- Illustrated Bottom Desk: Books & Pencil Cup -->
+      <div class="home-illustration-bar">
+        <!-- Books Stack on Left -->
+        <div class="illustration-books">
+          <svg viewBox="0 0 140 100" class="svg-books">
+            <!-- Desk Shadow -->
+            <ellipse cx="65" cy="94" rx="60" ry="6" fill="rgba(0,0,0,0.06)" />
+            <!-- Bottom Book (Red/Orange) -->
+            <rect x="15" y="70" width="105" height="18" rx="4" fill="#ef4444" />
+            <rect x="25" y="72" width="92" height="14" rx="2" fill="#fff" opacity="0.9" />
+            <rect x="15" y="70" width="18" height="18" rx="3" fill="#dc2626" />
+            <!-- Middle Book (Yellow) -->
+            <rect x="20" y="52" width="95" height="17" rx="4" fill="#f59e0b" />
+            <rect x="30" y="54" width="82" height="13" rx="2" fill="#fff" opacity="0.9" />
+            <rect x="20" y="52" width="16" height="17" rx="3" fill="#d97706" />
+            <!-- Top Book (Blue) -->
+            <rect x="25" y="34" width="85" height="17" rx="4" fill="#0284c7" />
+            <rect x="35" y="36" width="72" height="13" rx="2" fill="#fff" opacity="0.9" />
+            <rect x="25" y="34" width="15" height="17" rx="3" fill="#0369a1" />
+          </svg>
+        </div>
+
+        <!-- Pencil Cup on Right -->
+        <div class="illustration-cup">
+          <svg viewBox="0 0 100 110" class="svg-cup">
+            <!-- Shadow -->
+            <ellipse cx="50" cy="100" rx="30" ry="5" fill="rgba(0,0,0,0.06)" />
+            <!-- Ruler (Yellow) -->
+            <rect x="52" y="10" width="12" height="55" rx="2" transform="rotate(16 52 10)" fill="#fbbf24" />
+            <!-- Pencil 1 (Red/Green) -->
+            <polygon points="36,4 40,16 32,16" fill="#1e293b" />
+            <polygon points="36,8 39,16 33,16" fill="#fde047" />
+            <rect x="32" y="16" width="8" height="45" fill="#10b981" />
+            <!-- Pencil 2 (Pink/Red) -->
+            <polygon points="46,12 50,24 42,24" fill="#1e293b" />
+            <polygon points="46,16 49,24 43,24" fill="#fde047" />
+            <rect x="42" y="24" width="8" height="40" fill="#f43f5e" />
+            <!-- Pencil 3 (Dark Blue) -->
+            <polygon points="62,18 66,28 58,28" fill="#1e293b" />
+            <rect x="58" y="28" width="8" height="38" fill="#1d4ed8" />
+            <!-- Cup Body -->
+            <path d="M25 45 L75 45 L70 98 L30 98 Z" fill="#38bdf8" />
+            <ellipse cx="50" cy="45" rx="25" ry="5" fill="#0284c7" />
+            <path d="M26 48 L74 48 L69 98 L31 98 Z" fill="#0ea5e9" />
+            <path d="M40 52 L60 52 L57 95 L43 95 Z" fill="#38bdf8" opacity="0.5" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 2: QUIZ QUESTION PAGE
+         ========================================== -->
+    <section id="quizScreen" class="screen quiz-screen">
+
+      <!-- Top Blue Header -->
+      <div class="quiz-header">
+        <span id="questionCounter" class="question-count-text">Question 1 of 5</span>
+
+        <div class="header-right-group">
+          <!-- IoT Hardware Light Status Badge -->
+          <div id="iotBadge" class="iot-badge" title="IoT Device: pavithra01_IoT_device">
+            <span class="iot-dot"></span>
+            <span id="iotBadgeText">IoT Light</span>
+          </div>
+
+          <!-- Progress Bar (Bright Green on soft blue) -->
+          <div class="progress-bar-wrap">
+            <div class="progress-track">
+              <div id="progressFill" class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Question & Options Card -->
+      <div class="quiz-body">
+
+        <!-- Question Text -->
+        <h2 id="questionText" class="question-title">Which planet is known as the Red Planet?</h2>
+
+        <!-- 4 Options (A=Blue, B=Pink/Red, C=Yellow, D=Purple) -->
+        <div id="optionsContainer" class="options-container">
+          <!-- Dynamically populated options -->
+        </div>
+
+        <!-- Next Button -->
+        <div class="quiz-footer">
+          <button id="btnNext" class="btn-next" type="button" disabled>
+            <span>Next</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" width="18" height="18">
+              <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+                stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Bottom Soft Wave -->
+      <div class="bottom-wave">
+        <svg viewBox="0 0 360 40" preserveAspectRatio="none">
+          <path d="M0,25 C120,40 240,10 360,25 L360,40 L0,40 Z" fill="#e0f2fe" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         SCREEN 3: RESULT / SCORE PAGE
+         ========================================== -->
+    <section id="resultScreen" class="screen result-screen">
+
+      <!-- Confetti Particles Canvas -->
+      <canvas id="confettiCanvas" class="result-confetti"></canvas>
+
+      <!-- Trophy Icon -->
+      <div class="trophy-wrapper">
+        <svg viewBox="0 0 100 100" class="svg-trophy">
+          <!-- Trophy Cup -->
+          <path d="M28 20 L72 20 L66 52 C66 64 58 72 50 72 C42 72 34 64 34 52 Z" fill="#fbbf24" stroke="#d97706"
+            stroke-width="2.5" />
+          <!-- Handles -->
+          <path d="M29 25 C15 25 14 48 30 50" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" />
+          <path d="M71 25 C85 25 86 48 70 50" fill="none" stroke="#d97706" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Stem -->
+          <rect x="46" y="72" width="8" height="12" fill="#d97706" />
+          <!-- Base -->
+          <rect x="35" y="84" width="30" height="9" rx="3" fill="#f59e0b" stroke="#d97706" stroke-width="2" />
+          <!-- Star on Cup -->
+          <polygon points="50,33 53,42 62,42 55,47 57,56 50,51 43,56 45,47 38,42 47,42" fill="#fff" opacity="0.9" />
+        </svg>
+      </div>
+
+      <!-- Result Heading -->
+      <h2 class="result-title">Quiz Completed!</h2>
+
+      <!-- Score Card (Pastel Cyan/Mint) -->
+      <div class="score-card">
+        <span class="score-label">Your Score</span>
+        <div id="finalScoreText" class="score-number">4 / 5</div>
+      </div>
+
+      <!-- Feedback message -->
+      <div class="feedback-text-box">
+        <h3 id="feedbackHeadline" class="feedback-headline">Great Job!</h3>
+        <p class="feedback-subtext">Keep learning and try again!</p>
+      </div>
+
+      <!-- Back to Home Button -->
+      <button id="btnBackHome" class="btn-home" type="button">
+        <svg class="home-icon" viewBox="0 0 24 24" width="22" height="22">
+          <path d="M3 10l9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V10z" fill="currentColor" />
+        </svg>
+        <span>Back to Home</span>
+      </button>
+
+      <!-- Bottom Grass/Wave Landscape -->
+      <div class="result-bottom-wave">
+        <svg viewBox="0 0 360 50" preserveAspectRatio="none">
+          <path d="M0,25 C90,45 200,5 360,30 L360,50 L0,50 Z" fill="#86efac" opacity="0.6" />
+          <path d="M0,35 C120,20 220,45 360,25 L360,50 L0,50 Z" fill="#4ade80" opacity="0.75" />
+        </svg>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+/**
+ * Quiz Time - Exact matching implementation of reference image
+ */
+
+// Exact 5 questions from the reference screenshot
+const QUIZ_QUESTIONS = [
+  {
+    question: "Which planet is known as the Red Planet?",
+    options: ["Earth", "Mars", "Jupiter", "Venus"],
+    correctIndex: 1 // Mars
+  },
+  {
+    question: "What is the smallest prime number?",
+    options: ["1", "2", "3", "5"],
+    correctIndex: 1 // 2
+  },
+  {
+    question: "Which part of a plant absorbs water and minerals from the soil?",
+    options: ["Leaf", "Flower", "Root", "Stem"],
+    correctIndex: 2 // Root
+  },
+  {
+    question: "Which metal is liquid at room temperature?",
+    options: ["Mercury", "Iron", "Aluminium", "Copper"],
+    correctIndex: 0 // Mercury
+  },
+  {
+    question: "Which of the following is called the brain of a computer?",
+    options: ["Keyboard", "Monitor", "CPU", "Mouse"],
+    correctIndex: 2 // CPU
+  }
+];
+
+const IOT_DEVICES = [
+  {
+    deviceId: "smartlight16_IoT_device",
+    accessKey: "ZndJdzNORnlUNE9zR21YQk95aXg=",
+    secretKey: "aFFrZ2Z5Skk3RzRpVWRkenBqbnNXQ3l3TzJjY05XdEFTUQ=="
+  },
+  {
+    deviceId: "smartlight17_IoT_device",
+    accessKey: "eWFTVkR1TFRWMUtFZ195NC1La0I=",
+    secretKey: "eGpneTU5RGEyZWJqemk3NGFRbVc1ZnpXSHJXT21KOHlSZw=="
+  },
+  {
+    deviceId: "smartlight20_IoT_device",
+    accessKey: "dk5XWjl2SkRyM1d3QTlYS0RBMDA=",
+    secretKey: "QVJyU0NBM2s2YThyVTU4dHBObmp5RHF0V3RyOUpMTHhFZw=="
+  },
+  {
+    deviceId: "smartlight21_IoT_device",
+    accessKey: "cW1yNDFhVWZVM1diLXRuSGVHTnc=",
+    secretKey: "MXA5X1RqOWo2VGV3cnFxeHkxN2E1T0J3UjlzNmlTQVFNQQ=="
+  },
+  {
+    deviceId: "smartlight22_IoT_device",
+    accessKey: "UlhJQ2JDOVNxZ243TDBRb2p1aGk=",
+    secretKey: "RmIyLTZlVjZwOExudmJlYUhNWms1VlZRbkVaejdHdE4zUQ=="
+  }
+
+];
+
+// Web Audio synthesizer for pleasant taps and success chimes
+class SoundController {
+  constructor() {
+    this.ctx = null;
+  }
+
+  init() {
+    if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      this.ctx = new AudioCtx();
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      this.ctx.resume();
+    }
+  }
+
+  playPop() {
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(450, this.ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(800, this.ctx.currentTime + 0.08);
+
+      gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.08);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.09);
+    } catch (e) { }
+  }
+
+  playCorrect() {
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const notes = [523.25, 659.25, 783.99]; // C5, E5, G5 happy chime
+      notes.forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const t = this.ctx.currentTime + (i * 0.08);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.24);
+      });
+    } catch (e) { }
+  }
+
+  playWrong() {
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const osc = this.ctx.createOscillator();
+      const gain = this.ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, this.ctx.currentTime);
+      osc.frequency.linearRampToValueAtTime(120, this.ctx.currentTime + 0.22);
+
+      gain.gain.setValueAtTime(0.18, this.ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.01, this.ctx.currentTime + 0.24);
+
+      osc.connect(gain);
+      gain.connect(this.ctx.destination);
+      osc.start();
+      osc.stop(this.ctx.currentTime + 0.26);
+    } catch (e) { }
+  }
+
+  playFanfare() {
+    this.init();
+    if (!this.ctx) return;
+    try {
+      const notes = [523.25, 659.25, 783.99, 1046.50];
+      notes.forEach((freq, i) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        const t = this.ctx.currentTime + (i * 0.1);
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+
+        gain.gain.setValueAtTime(0, t);
+        gain.gain.linearRampToValueAtTime(0.2, t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.32);
+      });
+    } catch (e) { }
+  }
+}
+
+// Result screen confetti
+class ConfettiEffect {
+  constructor(canvas) {
+    this.canvas = canvas;
+    this.ctx = canvas ? canvas.getContext('2d') : null;
+    this.particles = [];
+    this.animating = false;
+  }
+
+  start() {
+    if (!this.canvas || !this.ctx) return;
+    this.canvas.width = this.canvas.clientWidth || 375;
+    this.canvas.height = this.canvas.clientHeight || 640;
+    this.particles = [];
+
+    const colors = ['#0284c7', '#f43f5e', '#fbbf24', '#10b981', '#8b5cf6'];
+    for (let i = 0; i < 45; i++) {
+      this.particles.push({
+        x: Math.random() * this.canvas.width,
+        y: Math.random() * (this.canvas.height * 0.45),
+        w: 5 + Math.random() * 5,
+        h: 7 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 2 + Math.random() * 3,
+        rot: Math.random() * 360,
+        rotSpeed: (Math.random() - 0.5) * 8,
+        opacity: 0.95
+      });
+    }
+
+    if (!this.animating) {
+      this.animating = true;
+      this.draw();
+    }
+  }
+
+  draw() {
+    if (!this.animating) return;
+    this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+
+    for (let i = 0; i < this.particles.length; i++) {
+      const p = this.particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += p.rotSpeed;
+
+      if (p.y > this.canvas.height) {
+        p.y = -10;
+        p.x = Math.random() * this.canvas.width;
+      }
+
+      this.ctx.save();
+      this.ctx.translate(p.x, p.y);
+      this.ctx.rotate((p.rot * Math.PI) / 180);
+      this.ctx.fillStyle = p.color;
+      this.ctx.globalAlpha = p.opacity;
+      this.ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      this.ctx.restore();
+    }
+
+    requestAnimationFrame(() => this.draw());
+  }
+
+  stop() {
+    this.animating = false;
+    if (this.ctx) {
+      this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+  }
+}
+
+// App Logic
+class QuizApp {
+  constructor() {
+    this.sounds = new SoundController();
+    this.currentIndex = 0;
+    this.score = 0;
+    this.selectedIndex = null;
+
+    // Elements
+    this.homeScreen = document.getElementById('homeScreen');
+    this.quizScreen = document.getElementById('quizScreen');
+    this.resultScreen = document.getElementById('resultScreen');
+
+    this.btnStartQuiz = document.getElementById('btnStartQuiz');
+    this.btnNext = document.getElementById('btnNext');
+    this.btnBackHome = document.getElementById('btnBackHome');
+
+    this.questionCounter = document.getElementById('questionCounter');
+    this.progressFill = document.getElementById('progressFill');
+    this.questionText = document.getElementById('questionText');
+    this.optionsContainer = document.getElementById('optionsContainer');
+    this.finalScoreText = document.getElementById('finalScoreText');
+    this.feedbackHeadline = document.getElementById('feedbackHeadline');
+    this.iotBadge = document.getElementById('iotBadge');
+    this.iotBadgeText = document.getElementById('iotBadgeText');
+
+    const canvas = document.getElementById('confettiCanvas');
+    this.confetti = new ConfettiEffect(canvas);
+
+    this.bindEvents();
+  }
+
+  // Pure Client-side Direct API Call to WizKlub IoT (No Python needed!)
+  async sendLightRequest(color, power = "1") {
+    const url = "https://wizklub.com/api/secured/wiziot-poll-request/";
+    const configuredDevices = IOT_DEVICES.filter(device =>
+      !device.deviceId.startsWith("DUMMY_") &&
+      !device.accessKey.startsWith("DUMMY_") &&
+      !device.secretKey.startsWith("DUMMY_")
+    );
+
+    return Promise.all(configuredDevices.map(async device => {
+      const payload = {
+        mode: "WRITE",
+        device_id: device.deviceId,
+        source: "API",
+        api: "smartlight",
+        type: "strip_switch",
+        color: color,
+        power: power
+      };
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Api-Access-Key": device.accessKey,
+            "Api-Secret-Key": device.secretKey,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+        const data = await response.json();
+        console.log(`[IoT Hardware] ${device.deviceId} light ${power === '1' ? 'ON (' + color + ')' : 'OFF'}:`, data);
+        return data;
+      } catch (err) {
+        console.warn(`[IoT Hardware] ${device.deviceId} direct fetch notice:`, err);
+      }
+    }));
+  }
+
+  bindEvents() {
+    this.btnStartQuiz.addEventListener('click', () => {
+      this.sounds.playPop();
+      this.startQuiz();
+    });
+
+    this.btnNext.addEventListener('click', () => {
+      this.sounds.playPop();
+      this.handleNext();
+    });
+
+    this.btnBackHome.addEventListener('click', () => {
+      this.sounds.playPop();
+      this.confetti.stop();
+      this.showScreen(this.homeScreen);
+    });
+  }
+
+  showScreen(targetScreen) {
+    [this.homeScreen, this.quizScreen, this.resultScreen].forEach(s => s.classList.remove('active'));
+    targetScreen.classList.add('active');
+  }
+
+  startQuiz() {
+    this.currentIndex = 0;
+    this.score = 0;
+    this.showScreen(this.quizScreen);
+    this.loadQuestion();
+  }
+
+  loadQuestion() {
+    const q = QUIZ_QUESTIONS[this.currentIndex];
+    this.selectedIndex = null;
+    this.isAnswered = false;
+    this.btnNext.disabled = true;
+    this.btnNext.style.display = this.currentIndex === QUIZ_QUESTIONS.length - 1 ? 'none' : '';
+
+    // Header counter and progress
+    this.questionCounter.textContent = `Question ${this.currentIndex + 1} of 5`;
+    const progressPercent = ((this.currentIndex + 1) / 5) * 100;
+    this.progressFill.style.width = `${progressPercent}%`;
+
+    // Question title
+    this.questionText.textContent = q.question;
+
+    // Render 4 options matching image (A, B, C, D)
+    this.optionsContainer.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    const typeClasses = ['type-a', 'type-b', 'type-c', 'type-d'];
+
+    q.options.forEach((optText, idx) => {
+      const card = document.createElement('div');
+      card.className = `option-card ${typeClasses[idx]}`;
+      card.innerHTML = `
+        <div class="option-circle">${letters[idx]}</div>
+        <span class="option-label">${optText}</span>
+        <span class="option-status-icon"></span>
+      `;
+
+      card.addEventListener('click', () => {
+        this.selectOption(idx, card);
+      });
+
+      this.optionsContainer.appendChild(card);
+    });
+  }
+
+  async selectOption(idx, card) {
+    if (this.isAnswered) return;
+    this.isAnswered = true;
+    this.selectedIndex = idx;
+
+    const q = QUIZ_QUESTIONS[this.currentIndex];
+    const allCards = this.optionsContainer.querySelectorAll('.option-card');
+
+    // 1. Immediately lock all option cards and show tapped card state
+    allCards.forEach(c => c.classList.add('disabled'));
+    card.classList.add('selected');
+    this.sounds.playPop();
+
+    const isCorrect = (idx === q.correctIndex);
+    const color = isCorrect ? 'green' : 'red';
+
+    // 2. FIRST send command to the IoT hardware device so it glows the color!
+    try {
+      const sendPromise = this.sendLightRequest(color, "1");
+      // Wait for hardware to acknowledge and glow (with 1.8s safeguard so app never hangs)
+      await Promise.race([
+        sendPromise,
+        new Promise(resolve => setTimeout(resolve, 1800))
+      ]);
+    } catch (e) {
+      console.warn('[IoT Hardware] Light trigger notice:', e);
+    }
+
+    // Update top header badge to show the active light color
+    if (this.iotBadge && this.iotBadgeText) {
+      this.iotBadge.className = `iot-badge ${color}`;
+      this.iotBadgeText.textContent = `Light: ${color.toUpperCase()}`;
+    }
+
+    // 3. RIGHT AFTER the device glows the color, NOW mark the webpage as Right or Wrong!
+    card.classList.remove('selected');
+
+    if (isCorrect) {
+      // Mark webpage column GREEN
+      card.classList.add('correct');
+      const statusIcon = card.querySelector('.option-status-icon');
+      if (statusIcon) statusIcon.textContent = '✔';
+      this.sounds.playCorrect();
+      this.score++;
+    } else {
+      // Mark webpage column RED
+      card.classList.add('wrong');
+      const statusIcon = card.querySelector('.option-status-icon');
+      if (statusIcon) statusIcon.textContent = '✖';
+
+      // Also reveal the correct answer in GREEN
+      const correctCard = allCards[q.correctIndex];
+      if (correctCard) {
+        correctCard.classList.add('correct');
+        const correctIcon = correctCard.querySelector('.option-status-icon');
+        if (correctIcon) correctIcon.textContent = '✔';
+      }
+      this.sounds.playWrong();
+    }
+
+    // 4. Automatically turn OFF the device after 1 second (1000ms) of glowing
+    clearTimeout(this.hardwareOffTimeout);
+    this.hardwareOffTimeout = setTimeout(async () => {
+      await this.sendLightRequest(color, "0");
+      if (this.iotBadge && this.iotBadgeText) {
+        this.iotBadge.className = 'iot-badge';
+        this.iotBadgeText.textContent = 'IoT Light';
+      }
+      console.log(`[IoT Hardware] Smartlight turned OFF after 1 second.`);
+    }, 1000);
+
+    if (this.currentIndex === QUIZ_QUESTIONS.length - 1) {
+      this.showResults();
+    } else {
+      this.btnNext.disabled = false;
+    }
+  }
+
+  handleNext() {
+    if (this.selectedIndex === null) return;
+
+    this.currentIndex++;
+    if (this.currentIndex < QUIZ_QUESTIONS.length) {
+      this.loadQuestion();
+    } else {
+      this.showResults();
+    }
+  }
+
+  showResults() {
+    this.finalScoreText.textContent = `${this.score} / 5`;
+
+    if (this.score >= 4) {
+      this.feedbackHeadline.textContent = "Great Job!";
+    } else if (this.score >= 3) {
+      this.feedbackHeadline.textContent = "Good Effort!";
+    } else {
+      this.feedbackHeadline.textContent = "Nice Try!";
+    }
+
+    this.showScreen(this.resultScreen);
+    this.sounds.playFanfare();
+    this.confetti.start();
+  }
+}
+
+// Start app
+document.addEventListener('DOMContentLoaded', () => {
+  new QuizApp();
+});
+  </script>
+</body>
+
+</html>
